@@ -1,2 +1,14 @@
 # COMP2001_70%_Submission
 
+If the Docker image that will be created for this code does not work, then please enter te following into your terminal / anaconda powershell terminal:
+
+1. conda create --name comp2001_submission python==3.10
+2. conda activate comp2001_submission
+3. pip install Flask==2.2.2
+4. pip install "connexion[swagger-ui]==2.14.1"
+5. cd COMP2001_70%_Submission
+6. pip install -r requirements.txt
+7. python app.py
+
+
+
