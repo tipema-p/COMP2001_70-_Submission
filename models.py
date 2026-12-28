@@ -9,11 +9,14 @@ from config import db, ma
 import pytz
 
 class Note(db.Model):
-    __tablename__ = "Note"
-    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    __tablename__ = "Notes"
+    __tableschema__ = {"schema": "CW2"}
+    ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
     Person_id = db.Column(db.Integer, db.ForeignKey("Person.Person_id"))
-    content = db.Column(db.String, nullable=False)
-    timestamp = db.Column(
+    Content = db.Column(db.String)
+    Statistics = db.Column(db.String)
+    Saved_Trails = db.Column(db.String)
+    Date_added = db.Column(
         db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
         onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
     )
