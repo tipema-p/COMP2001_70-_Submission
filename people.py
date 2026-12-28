@@ -7,7 +7,7 @@ from flask import abort, make_response
 
 from config import db
 
-from models import Person, people_schema, person_schema
+from models import Person, PersonInfo, people_schema, person_schema
 
 
 
@@ -19,8 +19,8 @@ def read_all():
 
 
 def create(person):
-    lname = person.get("lname")
-    existing_person = Person.query.filter(Person.lname == lname).one_or_none()
+    username = person.get("Username")
+    existing_person = Person.query.filter(Person.Username == username).one_or_none()
 
     if existing_person is None:
         new_person = person_schema.load(person, session=db.session)
@@ -28,22 +28,22 @@ def create(person):
         db.session.commit()
         return person_schema.dump(new_person), 201
     else:
-        abort(406, f"Person with last name {lname} already exists")
+        abort(406, f"User with Useranme {username} already exists")
 
 
 
-def read_one(lname):
-    person = Person.query.filter(Person.lname == lname).one_or_none()
+def read_one(username):
+    person = Person.query.filter(Person.Username == username).one_or_none()
 
     if person is not None:
         return person_schema.dump(person)
     else:
-        abort(404, f"Person with last name {lname} not found")
+        abort(404, f"User with Username {username} not found")
 
 
 
-def update(lname, person):
-    existing_person = Person.query.filter(Person.lname == lname).one_or_none()
+def update(username, person):
+    existing_person = Person.query.filter(Person.Username == username).one_or_none()
 
     if existing_person:
         update_person = person_schema.load(person, session=db.session)

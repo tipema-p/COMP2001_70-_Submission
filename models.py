@@ -70,7 +70,7 @@ class PersonInfoSchema(ma.SQLAlchemyAutoSchema):
 
 
 
-
+    info = fields.Nested(PersonInfoSchema)
     notes = fields.Nested(NoteSchema, many=True)
 
 
