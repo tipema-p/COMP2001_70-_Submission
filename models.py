@@ -48,10 +48,10 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
         include_relationships = True
 
 
-class PersonInfo(db.model):
+class PersonInfo(db.Model):
     __tablename__ = "Person_Info"
     __tableschema__ = {"schema": "CW2"}
-    Person_id = db.Column(db.Integer, db.ForeignKey("Cw2.Person.Person_id"))
+    Person_id = db.Column(db.Integer, db.ForeignKey("Cw2.Person.Person_id"), primary_key=True )
     First_name = db.Column(db.String(25))
     Last_name = db.Column(db.String(25))
     Date_added = db.Column(
