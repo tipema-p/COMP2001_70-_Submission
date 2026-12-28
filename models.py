@@ -9,9 +9,9 @@ from config import db, ma
 import pytz
 
 class Note(db.Model):
-    __tablename__ = "note"
+    __tablename__ = "Note"
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    person_id = db.Column(db.Integer, db.ForeignKey("person.person_id"))
+    Person_id = db.Column(db.Integer, db.ForeignKey("Person.Person_id"))
     content = db.Column(db.String, nullable=False)
     timestamp = db.Column(
         db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
@@ -28,21 +28,13 @@ class NoteSchema(ma.SQLAlchemyAutoSchema):
 
 
 class Person(db.Model):
-    __tablename__ = "person"
-    person_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    lname = db.Column(db.String(32), unique=True)
-    fname = db.Column(db.String(32))
-    timestamp = db.Column(
-        db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
-        onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
-    )
-    notes = db.relationship(
-        Note,
-        backref="person",
-        cascade="all, delete, delete-orphan",
-        single_parent=True,
-        order_by="desc(Note.timestamp)"
-    )
+    __tablename__ = "Persons"
+    __tableschema__ = {"schema": "CW2"}
+    Person_ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    Username = db.Column(db.String(100), unique=True)
+    Email = db.Column(db.String(100))
+    Password = db.Column(db.String(255))
+ 
 
 
 class PersonSchema(ma.SQLAlchemyAutoSchema):
