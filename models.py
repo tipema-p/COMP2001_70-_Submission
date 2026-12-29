@@ -10,7 +10,7 @@ import pytz
 
 class Note(db.Model):
     __tablename__ = "Notes"
-    __tableschema__ = {"schema": "CW2"}
+    __table_args__ = {"schema": "CW2"}
     ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
     Person_id = db.Column(db.Integer, db.ForeignKey("Cw2.Person.Person_id"))
     Content = db.Column(db.String)
@@ -32,7 +32,7 @@ class NoteSchema(ma.SQLAlchemyAutoSchema):
 
 class Person(db.Model):
     __tablename__ = "Persons"
-    __tableschema__ = {"schema": "CW2"}
+    __table_args__ = {"schema": "CW2"}
     Person_ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
     Username = db.Column(db.String(100), unique=True)
     Email = db.Column(db.String(100))
@@ -50,7 +50,7 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
 
 class PersonInfo(db.Model):
     __tablename__ = "Person_Info"
-    __tableschema__ = {"schema": "CW2"}
+    __table_args__ = {"schema": "CW2"}
     Person_id = db.Column(db.Integer, db.ForeignKey("Cw2.Person.Person_id"), primary_key=True )
     First_name = db.Column(db.String(25))
     Last_name = db.Column(db.String(25))
