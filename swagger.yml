@@ -155,7 +155,7 @@ paths:
               x-body-name: "note"
               type: "object"
               properties:
-                content:
+                Content:
                   type: "string"
     delete:
       tags:

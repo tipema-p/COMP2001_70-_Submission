@@ -38,7 +38,7 @@ def update(note_id, note):
 
     if existing_note:
         update_note = note_schema.load(note, session=db.session)
-        existing_note.content = update_note.content
+        existing_note.Content = update_note.Content
         db.session.merge(existing_note)
         db.session.commit()
         return note_schema.dump(existing_note), 201
