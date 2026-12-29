@@ -17,6 +17,15 @@ def read_all():
     return people_schema.dump(people)
 
 
+def read_one(username):
+    person = Person.query.filter(Person.Username == username).one_or_none()
+
+    if person is not None:
+        return person_schema.dump(person)
+    else:
+        abort(404, f"User with Username {username} not found")
+
+
 
 def create(person):
     username = person.get("Username")
@@ -32,15 +41,6 @@ def create(person):
 
 
 
-def read_one(username):
-    person = Person.query.filter(Person.Username == username).one_or_none()
-
-    if person is not None:
-        return person_schema.dump(person)
-    else:
-        abort(404, f"User with Username {username} not found")
-
-
 
 def update(username, person):
     existing_person = Person.query.filter(Person.Username == username).one_or_none()
@@ -52,15 +52,15 @@ def update(username, person):
         db.session.commit()
         return person_schema.dump(existing_person), 201
     else:
-        abort(404, f"Person with last name {lname} not found")
+        abort(404, f"User with Useranme {username} not found")
 
-def delete(lname):
-    existing_person = Person.query.filter(Person.lname == lname).one_or_none()
+def delete(username):
+    existing_person = Person.query.filter(Person.Useranme == username).one_or_none()
 
     if existing_person:
         db.session.delete(existing_person)
         db.session.commit()
-        return make_response(f"{lname} successfully deleted", 200)
+        return make_response(f"{username} successfully deleted", 200)
     else:
-        abort(404, f"Person with last name {lname} not found")
+        abort(404, f"User with Useranme {username} not found")
 
