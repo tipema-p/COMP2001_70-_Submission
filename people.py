@@ -54,7 +54,7 @@ def update(Username, person):
         abort(404, f"User with Useranme {Username} not found")
 
 def delete(Username):
-    existing_person = Person.query.filter(Person.Useranme == Username).one_or_none()
+    existing_person = Person.query.filter(Person.Username == Username).one_or_none()
 
     if existing_person:
         db.session.delete(existing_person)
