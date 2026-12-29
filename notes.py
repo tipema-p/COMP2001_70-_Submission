@@ -18,7 +18,7 @@ def read_one(note_id):
         )
 
 def create(note):
-    person_id = note.get("person_id")
+    person_id = note.get("Person_ID")
     person = Person.query.get(person_id)
 
     if person:
@@ -44,6 +44,7 @@ def update(note_id, note):
         return note_schema.dump(existing_note), 201
     else:
         abort(404, f"Note with ID {note_id} not found")
+
 
 def delete(note_id):
     existing_note = Note.query.get(note_id)
