@@ -18,8 +18,8 @@ def read_one(note_id):
         )
 
 def create(note):
-    person_id = note.get("Person_ID")
-    person = Person.query.get(person_id)
+    Person_ID = note.get("Person_ID")
+    person = Person.query.get(Person_ID)
 
     if person:
         new_note = note_schema.load(note, session=db.session)
@@ -29,7 +29,7 @@ def create(note):
     else:
         abort(
             404,
-            f"Person not found for ID: {person_id}"
+            f"Person not found for ID: {Person_ID}"
         )
 
 

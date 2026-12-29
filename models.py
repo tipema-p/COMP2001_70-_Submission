@@ -12,7 +12,7 @@ class Note(db.Model):
     __tablename__ = "Notes"
     __table_args__ = {"schema": "CW2"}
     ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    Person_id = db.Column(db.Integer, db.ForeignKey("Cw2.Person.Person_id"))
+    Person_ID = db.Column(db.Integer, db.ForeignKey("CW2.Persons.Person_ID"))
     Content = db.Column(db.String)
     Statistics = db.Column(db.String)
     Saved_Trails = db.Column(db.String)
@@ -37,6 +37,13 @@ class Person(db.Model):
     Username = db.Column(db.String(100), unique=True)
     Email = db.Column(db.String(100))
     Password = db.Column(db.String(255))
+    notes = db.relationship(
+        Note,
+        backref="person",
+        cascade="all, delete, delete-orphan",
+        single_parent=True,
+        order_by="desc(Note.Date_added)"
+    )
  
 
 
@@ -51,7 +58,7 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
 class PersonInfo(db.Model):
     __tablename__ = "Person_Info"
     __table_args__ = {"schema": "CW2"}
-    Person_id = db.Column(db.Integer, db.ForeignKey("Cw2.Person.Person_id"), primary_key=True )
+    Person_ID = db.Column(db.Integer, db.ForeignKey("CW2.Persons.Person_ID"), primary_key=True )
     First_name = db.Column(db.String(25))
     Last_name = db.Column(db.String(25))
     Date_added = db.Column(

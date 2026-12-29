@@ -116,9 +116,9 @@ paths:
                 x-body-name: "note"
                 type: "object"
                 properties:
-                  person_id:
+                  Person_ID:
                     type: "integer"
-                  content:
+                  Content:
                     type: "string"
       responses:
         "201":
