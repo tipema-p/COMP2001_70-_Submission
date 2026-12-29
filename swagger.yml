@@ -14,16 +14,14 @@ components:
     Person:
       type: "object"
       required:
-        - lname
+        - Username
       properties:
-        fname:
-          type: "string"
-        lname:
+        Username:
           type: "string"
   parameters:
-    lname:
-      name: "lname"
-      description: "Last name of the person to get"
+    Username:
+      name: "Username"
+      description: "Username of a person"
       in: path
       required: True
       schema:
@@ -65,14 +63,14 @@ paths:
       responses:
         "201":
           description: "Successfully created person"
-  /people/{lname}:
+  /people/{Username}:
     get:
       operationId: "people.read_one"
       tags:
         - People
       summary: "Read one person"
       parameters:
-        - $ref: "#/components/parameters/lname"
+        - $ref: "#/components/parameters/Username"
       responses:
         "200":
           description: "Successfully read person"
@@ -82,7 +80,7 @@ paths:
       operationId: "people.update"
       summary: "Update a person"
       parameters:
-        - $ref: "#/components/parameters/lname"
+        - $ref: "#/components/parameters/Username"
       responses:
         "200":
           description: "Successfully updated person"
@@ -98,7 +96,7 @@ paths:
       operationId: "people.delete"
       summary: "Delete a person"
       parameters:
-        - $ref: "#/components/parameters/lname"
+        - $ref: "#/components/parameters/Username"
       responses:
         "204":
           description: "Successfully deleted person"
