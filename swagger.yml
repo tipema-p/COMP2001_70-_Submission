@@ -18,6 +18,16 @@ components:
       properties:
         Username:
           type: "string"
+    Trail:
+      type: "object"
+      required:
+        - Trails
+      properties:
+        Trail:
+          type: "string"
+        Content:
+          type: "string"
+          
   parameters:
     Username:
       name: "Username"
