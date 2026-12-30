@@ -29,6 +29,29 @@ class TrailSchema(ma.SQLAlchemyAutoSchema):
         include_fk = True
 
 
+class Stat(db.Model):
+    __tablename__ = "Statistics"
+    __table_args__ = {"schema": "CW2"}
+    Statistic_ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    Person_ID = db.Column(db.Integer, db.ForeignKey("CW2.Persons.Person_ID"))
+    Stats = db.Column(db.String)
+    Date_added = db.Column(
+        db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
+        onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
+    )
+
+
+class StatSchema(ma.SQLAlchemyAutoSchema):
+    class Meta:
+        model = Stat
+        load_instance = True
+        sql_session = db.session
+        include_fk = True
+
+
+
+
+
 class Person(db.Model):
     __tablename__ = "Persons"
     __table_args__ = {"schema": "CW2"}
@@ -43,6 +66,13 @@ class Person(db.Model):
         single_parent=True,
         order_by="desc(Trail.Date_added)"
     )
+    Statistics = db.relationship(
+            Stat,
+            backref="Persons",
+            cascade="all, delete, delete-orphan",
+            single_parent=True,
+            order_by="desc(Stat.Date_added)"
+    )
  
 
 
@@ -54,6 +84,8 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
         include_relationships = True
         
     Trails = fields.Nested(TrailSchema, many=True)
+    Statistics = fields.Nested(StatSchema, many=True)
+
 
 
 class PersonInfo(db.Model):
@@ -78,7 +110,7 @@ class PersonInfoSchema(ma.SQLAlchemyAutoSchema):
 
 
 
-    #info = fields.Nested(PersonInfoSchema)
+    
     
 
 

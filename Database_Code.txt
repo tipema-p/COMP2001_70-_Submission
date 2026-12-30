@@ -68,13 +68,14 @@ CREATE TABLE [CW2].[Saved_Trails] (
 
 
 CREATE TABLE [CW2].[Statistics] (
-    [ID] INT IDENTITY (1, 1) NOT NULL,
+    [Statistic_ID] INT IDENTITY (1, 1) NOT NULL,
     [Person_ID] INT NOT NULL,
     [Stats] TEXT,
     [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
     CONSTRAINT [FK_Person_Stats] FOREIGN KEY ([Person_ID])
     REFERENCES [CW2].[Persons] ([Person_ID])
 );
+
 
 
 
@@ -109,7 +110,7 @@ VALUES ('1', 'Woodland Trail #5', 'Great spot to see deer early morning!'), ('2'
 
 
 INSERT INTO  [CW2].[Statistics] ([Person_ID], [Stats]) 
-VALUES ('2', 'This user has completed 50 trails!), ('3', 'This user recently completed3 Trails in one week.)
+VALUES ('2', 'This user has completed 50 trails!'), ('3', 'This user recently completed3 Trails in one week')
 
 
 
