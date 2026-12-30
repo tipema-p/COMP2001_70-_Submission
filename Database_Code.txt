@@ -1,0 +1,122 @@
+SQL Code used for COMP2001 70%
+
+Schema
+
+CREATE SCHEMA CW2
+GO
+
+
+
+“Persons” Table
+
+CREATE TABLE [CW2].[Persons] (
+    [Person_ID] INT IDENTITY (1, 1) NOT NULL,
+    [Username] VARCHAR (100),
+    [Email] VARCHAR (100),
+    [Password] VARCHAR (255),
+    CONSTRAINT [PK_person] PRIMARY KEY CLUSTERED ([Person_ID] ASC)
+);
+
+
+
+
+“Person_Info” Table
+
+CREATE TABLE [CW2].[Person_Info] (
+    [Person_ID] INT NOT NULL,
+    [First_name] VARCHAR (25),
+    [Last_name] VARCHAR (25),
+    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
+    CONSTRAINT [FK_Person_Info] FOREIGN KEY ([Person_ID])
+    REFERENCES [CW2].[Persons] ([Person_ID])
+);
+
+
+
+
+Test data for tables:
+
+INSERT INTO  [CW2].[Persons] ([Username], [Email], [Password]) 
+VALUES ('Grace Hopper', 'grace@plymouth.ac.uk', 'ISAD123!')
+
+INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
+VALUES ('1', 'Grace', 'Hopper')
+
+
+
+
+
+
+“Saved_Trails”, “Statistics” and “Saved_Trails” Table
+
+CREATE TABLE [CW2].[Saved_Trails] (
+    [Saved_Trail_ID] INT IDENTITY (1, 1) NOT NULL,
+    [Person_ID] INT NOT NULL,
+    [Trail] TEXT,
+    [Content] TEXT,
+    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
+    CONSTRAINT [FK_Person_Saved_Trail] FOREIGN KEY ([Person_ID])
+    REFERENCES [CW2].[Persons] ([Person_ID])
+);
+
+
+CREATE TABLE [CW2].[Statistics] (
+    [ID] INT IDENTITY (1, 1) NOT NULL,
+    [Person_ID] INT NOT NULL,
+    [Stats] TEXT,
+    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
+    CONSTRAINT [FK_Person_Notes] FOREIGN KEY ([Person_ID])
+    REFERENCES [CW2].[Persons] ([Person_ID])
+);
+
+
+
+CREATE TABLE [CW2].[Notes] (
+    [ID] INT IDENTITY (1, 1) NOT NULL,
+    [Person_ID] INT NOT NULL,
+    [Content] TEXT,
+    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
+    CONSTRAINT [FK_Person_Notes] FOREIGN KEY ([Person_ID])
+    REFERENCES [CW2].[Persons] ([Person_ID])
+);
+
+
+
+INSERT INTO  [CW2].[Saved_Trails] ([Person_ID], [Trail], [Content]) 
+VALUES ('1', 'Mountain Trail #43', 'Rocky path near the quarry needs good shoes.')
+
+
+
+
+If code works, add the other data:
+
+INSERT INTO  [CW2].[Persons] ([Username], [Email], [Password]) 
+VALUES ('Tim Berners-Lee', 'tim@plymouth.ac.uk', 'COMP2001!'), ('Ada Lovelace ', 'ada@plymouth.ac.uk', 'insecurePassword')
+
+
+
+INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
+VALUES ('2', 'Tim', 'Berners-Lee')
+
+
+
+INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
+VALUES ('1', 'Ada', 'Lovelace')
+
+
+
+INSERT INTO  [CW2].[Saved_Trails] ([Person_ID], [Trail], [Content]) 
+VALUES ('1', 'Woodland Trail #5', 'Great spot to see deer early morning!'), ('2', 'Woodland Trail #8',  'Watch out for cyclists on narrow sections.'), ('2', 'Mountain Trail #25',  'Lovely tea room at the old station building.'), ('3', 'River Trail #93',  'Fast flowing river after the rain yesterday!'), ('3', 'Mountain Trail #48',  'Old copper mining ruins are fascinating.')
+
+
+
+
+ALTER TABLE CW2.Person_Info ADD CONSTRAINT PK_Person_Info PRIMARY KEY (Person_ID);
+
+Had to alter the table “Person_Info” as it required a primary key for it to work with the code
+
+
+
+
+
+
