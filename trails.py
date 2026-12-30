@@ -4,14 +4,14 @@
 from flask import make_response, abort
 
 from config import db
-from models import Note, Person, note_schema
+from models import Trail, Person, trail_schema
 
 
 def read_one(note_id):
-    note = Note.query.get(note_id)
+    note = Trail.query.get(note_id)
 
     if note is not None:
-        return note_schema.dump(note)
+        return trail_schema.dump(note)
     else:
         abort(
             404, f"Note with ID {note_id} not found"
@@ -22,10 +22,10 @@ def create(note):
     person = Person.query.get(Person_ID)
 
     if person:
-        new_note = note_schema.load(note, session=db.session)
+        new_note = trail_schema.load(note, session=db.session)
         person.notes.append(new_note)
         db.session.commit()
-        return note_schema.dump(new_note), 201
+        return trail_schema.dump(new_note), 201
     else:
         abort(
             404,
@@ -34,20 +34,20 @@ def create(note):
 
 
 def update(note_id, note):
-    existing_note = Note.query.get(note_id)
+    existing_note = Trail.query.get(note_id)
 
     if existing_note:
-        update_note = note_schema.load(note, session=db.session)
+        update_note = trail_schema.load(note, session=db.session)
         existing_note.Content = update_note.Content
         db.session.merge(existing_note)
         db.session.commit()
-        return note_schema.dump(existing_note), 201
+        return trail_schema.dump(existing_note), 201
     else:
         abort(404, f"Note with ID {note_id} not found")
 
 
 def delete(note_id):
-    existing_note = Note.query.get(note_id)
+    existing_note = Trail.query.get(note_id)
 
     if existing_note:
         db.session.delete(existing_note)

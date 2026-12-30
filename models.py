@@ -8,23 +8,22 @@ from config import db, ma
 
 import pytz
 
-class Note(db.Model):
-    __tablename__ = "Notes"
+class Trail(db.Model):
+    __tablename__ = "Saved_Trails"
     __table_args__ = {"schema": "CW2"}
-    ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    Saved_Trail_ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
     Person_ID = db.Column(db.Integer, db.ForeignKey("CW2.Persons.Person_ID"))
+    Trail = db.Column(db.String)
     Content = db.Column(db.String)
-    Statistics = db.Column(db.String)
-    Saved_Trails = db.Column(db.String)
     Date_added = db.Column(
         db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
         onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
     )
 
 
-class NoteSchema(ma.SQLAlchemyAutoSchema):
+class TrailSchema(ma.SQLAlchemyAutoSchema):
     class Meta:
-        model = Note
+        model = Trail
         load_instance = True
         sql_session = db.session
         include_fk = True
@@ -37,12 +36,12 @@ class Person(db.Model):
     Username = db.Column(db.String(100), unique=True)
     Email = db.Column(db.String(100))
     Password = db.Column(db.String(255))
-    notes = db.relationship(
-        Note,
+    Trails = db.relationship(
+        Trail,
         backref="Persons",
         cascade="all, delete, delete-orphan",
         single_parent=True,
-        order_by="desc(Note.Date_added)"
+        order_by="desc(Trail.Date_added)"
     )
  
 
@@ -54,7 +53,7 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
         sqla_session = db.session
         include_relationships = True
         
-    notes = fields.Nested(NoteSchema, many=True)
+    Trails = fields.Nested(TrailSchema, many=True)
 
 
 class PersonInfo(db.Model):
@@ -84,6 +83,6 @@ class PersonInfoSchema(ma.SQLAlchemyAutoSchema):
 
 
 
-note_schema = NoteSchema()
+trail_schema = TrailSchema()
 person_schema = PersonSchema()
 people_schema = PersonSchema(many=True)
