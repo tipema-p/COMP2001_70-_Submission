@@ -53,6 +53,8 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
         load_instance = True
         sqla_session = db.session
         include_relationships = True
+        
+    notes = fields.Nested(NoteSchema, many=True)
 
 
 class PersonInfo(db.Model):
@@ -78,7 +80,7 @@ class PersonInfoSchema(ma.SQLAlchemyAutoSchema):
 
 
     #info = fields.Nested(PersonInfoSchema)
-    notes = fields.Nested(NoteSchema, many=True)
+    
 
 
 
