@@ -1,5 +1,5 @@
 
-# notes.py
+# trails.py
 
 from flask import make_response, abort
 
@@ -8,24 +8,24 @@ from models import Trail, Person, trail_schema
 
 
 def read_one(trail_id):
-    note = Trail.query.get(trail_id)
+    trail = Trail.query.get(trail_id)
 
-    if note is not None:
-        return trail_schema.dump(note)
+    if trail is not None:
+        return trail_schema.dump(trail)
     else:
         abort(
-            404, f"Note with ID {trail_id} not found"
+            404, f"Trail with ID {trail_id} not found"
         )
 
-def create(note):
-    Person_ID = note.get("Person_ID")
+def create(trail):
+    Person_ID = trail.get("Person_ID")
     person = Person.query.get(Person_ID)
 
     if person:
-        new_note = trail_schema.load(note, session=db.session)
-        person.notes.append(new_note)
+        new_trail = trail_schema.load(trail, session=db.session)
+        person.Trails.append(new_trail)
         db.session.commit()
-        return trail_schema.dump(new_note), 201
+        return trail_schema.dump(new_trail), 201
     else:
         abort(
             404,
@@ -33,25 +33,27 @@ def create(note):
         )
 
 
-def update(trail_id, note):
-    existing_note = Trail.query.get(trail_id)
+def update(trail_id, trail):
+    existing_trail = Trail.query.get(trail_id)
 
-    if existing_note:
-        update_note = trail_schema.load(note, session=db.session)
-        existing_note.Content = update_note.Content
-        db.session.merge(existing_note)
+    if existing_trail:
+        update_trail = trail_schema.load(trail, session=db.session)
+        existing_trail.Content = update_trail.Content
+        existing_trail.Trail = update_trail.Trail
+        db.session.merge(existing_trail)
         db.session.commit()
-        return trail_schema.dump(existing_note), 201
+        return trail_schema.dump(existing_trail), 201
     else:
-        abort(404, f"Note with ID {trail_id} not found")
+        abort(404, f"Trail with ID {trail_id} not found")
+        
 
 
 def delete(trail_id):
-    existing_note = Trail.query.get(trail_id)
+    existing_trail = Trail.query.get(trail_id)
 
-    if existing_note:
-        db.session.delete(existing_note)
+    if existing_trail:
+        db.session.delete(existing_trail)
         db.session.commit()
         return make_response(f"{trail_id} successfully deleted", 204)
     else:
-         abort(404, f"Note with ID {trail_id} not found")
+         abort(404, f"Trail with ID {trail_id} not found")

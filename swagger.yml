@@ -159,6 +159,8 @@ paths:
               properties:
                 Content:
                   type: "string"
+                Trail:
+                  type: "string"
     delete:
       tags:
         - Trails
