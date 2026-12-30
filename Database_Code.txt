@@ -20,6 +20,13 @@ CREATE TABLE [CW2].[Persons] (
 
 
 
+
+
+
+
+
+
+
 “Person_Info” Table
 
 CREATE TABLE [CW2].[Person_Info] (
@@ -65,18 +72,7 @@ CREATE TABLE [CW2].[Statistics] (
     [Person_ID] INT NOT NULL,
     [Stats] TEXT,
     [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
-    CONSTRAINT [FK_Person_Notes] FOREIGN KEY ([Person_ID])
-    REFERENCES [CW2].[Persons] ([Person_ID])
-);
-
-
-
-CREATE TABLE [CW2].[Notes] (
-    [ID] INT IDENTITY (1, 1) NOT NULL,
-    [Person_ID] INT NOT NULL,
-    [Content] TEXT,
-    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
-    CONSTRAINT [FK_Person_Notes] FOREIGN KEY ([Person_ID])
+    CONSTRAINT [FK_Person_Stats] FOREIGN KEY ([Person_ID])
     REFERENCES [CW2].[Persons] ([Person_ID])
 );
 
@@ -85,6 +81,8 @@ CREATE TABLE [CW2].[Notes] (
 INSERT INTO  [CW2].[Saved_Trails] ([Person_ID], [Trail], [Content]) 
 VALUES ('1', 'Mountain Trail #43', 'Rocky path near the quarry needs good shoes.')
 
+INSERT INTO  [CW2].[Statistics] ([Person_ID], [Stats]) 
+VALUES ('1', 'This user recently completed Mountain Trail #20')
 
 
 
@@ -107,6 +105,12 @@ VALUES ('1', 'Ada', 'Lovelace')
 
 INSERT INTO  [CW2].[Saved_Trails] ([Person_ID], [Trail], [Content]) 
 VALUES ('1', 'Woodland Trail #5', 'Great spot to see deer early morning!'), ('2', 'Woodland Trail #8',  'Watch out for cyclists on narrow sections.'), ('2', 'Mountain Trail #25',  'Lovely tea room at the old station building.'), ('3', 'River Trail #93',  'Fast flowing river after the rain yesterday!'), ('3', 'Mountain Trail #48',  'Old copper mining ruins are fascinating.')
+
+
+
+INSERT INTO  [CW2].[Statistics] ([Person_ID], [Stats]) 
+VALUES ('2', 'This user has completed 50 trails!), ('3', 'This user recently completed3 Trails in one week.)
+
 
 
 
