@@ -10,5 +10,10 @@ If the Docker image that will be created for this code does not work, then pleas
 6. pip install -r requirements.txt
 7. python app.py
 
+After you have done this the first time, only the following steps are required to run the Flask API:
+
+1. conda activate comp2001_submission
+2. cd COMP2001_70%_Submission
+3. python app.py
 
 

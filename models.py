@@ -39,7 +39,7 @@ class Person(db.Model):
     Password = db.Column(db.String(255))
     notes = db.relationship(
         Note,
-        backref="person",
+        backref="Persons",
         cascade="all, delete, delete-orphan",
         single_parent=True,
         order_by="desc(Note.Date_added)"
