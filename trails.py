@@ -7,14 +7,14 @@ from config import db
 from models import Trail, Person, trail_schema
 
 
-def read_one(note_id):
-    note = Trail.query.get(note_id)
+def read_one(trail_id):
+    note = Trail.query.get(trail_id)
 
     if note is not None:
         return trail_schema.dump(note)
     else:
         abort(
-            404, f"Note with ID {note_id} not found"
+            404, f"Note with ID {trail_id} not found"
         )
 
 def create(note):
@@ -33,8 +33,8 @@ def create(note):
         )
 
 
-def update(note_id, note):
-    existing_note = Trail.query.get(note_id)
+def update(trail_id, note):
+    existing_note = Trail.query.get(trail_id)
 
     if existing_note:
         update_note = trail_schema.load(note, session=db.session)
@@ -43,15 +43,15 @@ def update(note_id, note):
         db.session.commit()
         return trail_schema.dump(existing_note), 201
     else:
-        abort(404, f"Note with ID {note_id} not found")
+        abort(404, f"Note with ID {trail_id} not found")
 
 
-def delete(note_id):
-    existing_note = Trail.query.get(note_id)
+def delete(trail_id):
+    existing_note = Trail.query.get(trail_id)
 
     if existing_note:
         db.session.delete(existing_note)
         db.session.commit()
-        return make_response(f"{note_id} successfully deleted", 204)
+        return make_response(f"{trail_id} successfully deleted", 204)
     else:
-         abort(404, f"Note with ID {note_id} not found")
+         abort(404, f"Note with ID {trail_id} not found")

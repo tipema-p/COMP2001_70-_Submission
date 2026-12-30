@@ -3,7 +3,7 @@
 openapi: 3.0.0
 info:
   title: "RP Flask REST API"
-  description: "An API about people and notes"
+  description: "An API about people and trails"
   version: "1.0.0"
 
 servers:
@@ -28,8 +28,8 @@ components:
         type: "string"
 
 
-    note_id:
-      name: "note_id"
+    trail_id:
+      name: "trail_id"
       description: "ID of the note"
       in: path
       required: true
@@ -101,72 +101,74 @@ paths:
         "204":
           description: "Successfully deleted person"
 
-  /notes:
+  /trails:
     post:
-      operationId: "notes.create"
+      operationId: "trails.create"
       tags:
-        - Notes
-      summary: "Create a note associated with a person"
+        - Trails
+      summary: "Create a note associated with a Trail"
       requestBody:
-          description: "Note to create"
+          description: "Trail note to create"
           required: True
           content:
             application/json:
               schema:
-                x-body-name: "note"
+                x-body-name: "trail"
                 type: "object"
                 properties:
                   Person_ID:
                     type: "integer"
                   Content:
                     type: "string"
+                  Trail:
+                    type: "string"
       responses:
         "201":
-          description: "Successfully created a note"
+          description: "Successfully created a Trail note"
 
 
-  /notes/{note_id}:
+  /trails/{trail_id}:
     get:
-      operationId: "notes.read_one"
+      operationId: "trails.read_one"
       tags:
-        - Notes
-      summary: "Read one note"
+        - Trails
+      summary: "Read one Trail note"
       parameters:
-        - $ref: "#/components/parameters/note_id"
+        - $ref: "#/components/parameters/trail_id"
       responses:
         "200":
-          description: "Successfully read one note"
+          description: "Successfully read one Trail note"
 
 
     put:
       tags:
-        - Notes
-      operationId: "notes.update"
-      summary: "Update a note"
+        - Trails
+      operationId: "trails.update"
+      summary: "Update a Trail note"
       parameters:
-        - $ref: "#/components/parameters/note_id"
+        - $ref: "#/components/parameters/trail_id"
       responses:
         "200":
-          description: "Successfully updated note"
+          description: "Successfully updated Trail note"
       requestBody:
         content:
           application/json:
             schema:
-              x-body-name: "note"
+              x-body-name: "trail"
               type: "object"
               properties:
                 Content:
                   type: "string"
     delete:
       tags:
-        - Notes
-      operationId: "notes.delete"
-      summary: "Delete a note"
+        - Trails
+      operationId: "trails.delete"
+      summary: "Delete a Trail note"
       parameters:
-        - $ref: "#/components/parameters/note_id"
+        - $ref: "#/components/parameters/trail_id"
       responses:
         "204":
-          description: "Successfully deleted note"
+          description: "Successfully deleted Trail note"
 
 
 
