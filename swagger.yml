@@ -18,7 +18,7 @@ components:
       properties:
         Username:
           type: "string"
-    Trail:
+    Trails:
       type: "object"
       required:
         - Trails
@@ -27,6 +27,14 @@ components:
           type: "string"
         Content:
           type: "string"
+    Statistics:
+      type: "object"
+      required:
+        - Stats
+      properties:
+        Stats:
+          type: "string"
+
           
   parameters:
     Username:
@@ -40,7 +48,16 @@ components:
 
     trail_id:
       name: "trail_id"
-      description: "ID of the note"
+      description: "ID of a trail"
+      in: path
+      required: true
+      schema:
+        type: "integer"
+
+
+    stat_id:
+      name: "stat_id"
+      description: "ID of a statistic"
       in: path
       required: true
       schema:
@@ -181,6 +198,76 @@ paths:
       responses:
         "204":
           description: "Successfully deleted Trail note"
+
+
+  /stats:
+    post:
+      operationId: "stats.create"
+      tags:
+        - Stats
+      summary: "Create a Statistic associated with the User"
+      requestBody:
+          description: "Statistic  to create"
+          required: True
+          content:
+            application/json:
+              schema:
+                x-body-name: "stat"
+                type: "object"
+                properties:
+                  Person_ID:
+                    type: "integer"
+                  Stats:
+                    type: "string"
+                  
+      responses:
+        "201":
+          description: "Successfully created a Statistic"
+
+
+  /stats/{stat_id}:
+    get:
+      operationId: "stats.read_one"
+      tags:
+        - Stats
+      summary: "Read one Statistic"
+      parameters:
+        - $ref: "#/components/parameters/stat_id"
+      responses:
+        "200":
+          description: "Successfully read one Statistic"
+
+
+    put:
+      tags:
+        - Stats
+      operationId: "stats.update"
+      summary: "Update a Statistic"
+      parameters:
+        - $ref: "#/components/parameters/stat_id"
+      responses:
+        "200":
+          description: "Successfully updated a Statistic"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              x-body-name: "stat"
+              type: "object"
+              properties:
+                Stats:
+                  type: "string"
+                
+    delete:
+      tags:
+        - Stats
+      operationId: "stats.delete"
+      summary: "Delete a Statistic"
+      parameters:
+        - $ref: "#/components/parameters/stat_id"
+      responses:
+        "204":
+          description: "Successfully deleted a Statistic"
 
 
 
