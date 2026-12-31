@@ -1,6 +1,7 @@
 
 # app.py
 
+
 from flask import render_template, request, redirect, session, url_for
 
 
@@ -23,9 +24,12 @@ def admin_authentication(email, password):
             auth_url, 
             json={"email": email, "password": password}
             )
-    except requests.RequestException:
+        if response.status_code != 200:
+            return False
+        data = response.json()
+    except (requests.RequestException, ValueError):
         return False
-    return response.status_code == 200
+    return data == ["Verified", "True"]
 
 
 
@@ -52,7 +56,7 @@ def login():
     if admin_authentication(email, password):
         session['username'] = username
         session['role'] = "admin"
-        return redirect(url_for('admin'))
+        return redirect(url_for('admin_dashboard'))
 
     
     
@@ -82,6 +86,7 @@ def register():
         db.session.add(new_user)
         db.session.commit()
         session['username'] = username
+        session['role'] = "user"
         return redirect(url_for('dashboard'))
 
 
@@ -97,10 +102,9 @@ def dashboard():
 
 # Admin Dashboard Route
 @app.route("/admin")
-def admin():
-    if "username" in session:
-        return render_template("admin.html", username=session['username'])
-    return redirect(url_for('home'))
+def admin_dashboard():
+    return render_template("admin.html", username=session['username'])
+  
 
 
 # Logout Route
