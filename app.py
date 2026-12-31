@@ -11,9 +11,6 @@ from models import Person
 app = config.connex_app
 app.add_api(config.basedir / "swagger.yml")
 
-Username = Person.Username
-Email = Person.Email
-Password = Person.Password
 
 
 
