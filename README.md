@@ -4,7 +4,6 @@ Please make sure the following is installed on your device before running the do
 
 1. Microsoft ODBC Driver 18 for SQL Server (x64)
 2. Visual Studio code extensions:
-    - Django: https://marketplace.visualstudio.com/items?itemName=batisteo.vscode-django
     - SQL Server (mssql): https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql
 
 
