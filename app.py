@@ -22,6 +22,7 @@ def home():
     return render_template("index.html")
 
 
+
 # Login Route
 @app.route("/login", methods=["POST"])
 def login():
@@ -35,6 +36,7 @@ def login():
         return redirect(url_for('dashboard'))
     else:
         return render_template("index.html")
+
 
 
 
@@ -56,6 +58,8 @@ def register():
         session['username'] = username
         return redirect(url_for('dashboard'))
 
+
+
 # Dashboard Route
 @app.route("/dashboard")
 def dashboard():
@@ -66,6 +70,12 @@ def dashboard():
 
 
 # Logout Route
+@app.route("/logout")
+def logout():
+    session.pop('username', None)
+    return redirect(url_for('home'))
+    
+
 
 
 if __name__ == "__main__":
