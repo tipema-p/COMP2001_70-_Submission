@@ -60,8 +60,7 @@ def register():
     if user or user_email:
         return render_template("index.html", error="User already in Database!")
     else: 
-        new_user = Person(Username=username)
-        new_user = Person(Email=email)
+        new_user = Person(Username=username, Email=email)
         new_user.set_password(password)
         db.session.add(new_user)
         db.session.commit()
