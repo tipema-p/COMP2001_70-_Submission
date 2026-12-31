@@ -4,6 +4,7 @@
 from flask import render_template, request, redirect, session, url_for
 
 import config
+from config import db
 from models import Person
 
 
