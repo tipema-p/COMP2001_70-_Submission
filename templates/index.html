@@ -6,9 +6,9 @@
 
 <div class="container">
     <h1>Welcome</h1>
-    <form action="">
+    <form id="sign_in" action="{{url_for('login')}}" method="post">
         
-        <input type="text" name="email" placeholder="Email" class="input-field">
+        <input type="text" name="username" placeholder="Username" class="input-field">
         <input type="text" name="password" placeholder="Password" class="input-field">
         
         <input type="submit" value="Login" class="btn btn-login">

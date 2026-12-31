@@ -11,9 +11,9 @@ from models import Person
 app = config.connex_app
 app.add_api(config.basedir / "swagger.yml")
 
-username = Person.Username
-email = Person.Email
-password = Person.Password
+Username = Person.Username
+Email = Person.Email
+Password = Person.Password
 
 
 def set_password(self, password):  #Hashes password
@@ -25,12 +25,36 @@ def check_password(self, password): #Checks that password entered is correct
 
 
 
-#Home Route
+# Home Route
 @app.route("/")
 def home():
-    if "email" in session:
+    if "username" in session:
         return redirect(url_for('dashboard'))
     return render_template("index.html")
+
+
+# Login Route
+@app.route("/login", methods=["POST"])
+def login():
+    username = request.form["username"]
+    password = request.form["password"]
+    user = Person.query.filter_by(Username=username).first()
+    if user and user.check_password(password):
+        session['username'] = username
+        return redirect(url_for('dashboard'))
+    else:
+        return render_template("index.html")
+
+
+
+# Register Route
+
+
+# Dashboard Route
+
+
+# Logout Route
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)
