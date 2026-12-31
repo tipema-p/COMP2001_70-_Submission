@@ -103,6 +103,8 @@ def dashboard():
 # Admin Dashboard Route
 @app.route("/admin")
 def admin_dashboard():
+    if session.get("role") != "admin":
+        return redirect(url_for("home"))
     return render_template("admin.html", username=session['username'])
   
 
@@ -111,6 +113,7 @@ def admin_dashboard():
 @app.route("/logout")
 def logout():
     session.pop('username', None)
+    session.clear()
     return redirect(url_for('home'))
     
 
