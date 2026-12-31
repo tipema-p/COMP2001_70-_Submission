@@ -19,14 +19,6 @@ CREATE TABLE [CW2].[Persons] (
 
 
 
-
-
-
-
-
-
-
-
 “Person_Info” Table
 
 CREATE TABLE [CW2].[Person_Info] (
@@ -40,7 +32,6 @@ CREATE TABLE [CW2].[Person_Info] (
 
 
 
-
 Test data for tables:
 
 INSERT INTO  [CW2].[Persons] ([Username], [Email], [Password]) 
@@ -48,9 +39,6 @@ VALUES ('Grace Hopper', 'grace@plymouth.ac.uk', 'ISAD123!')
 
 INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
 VALUES ('1', 'Grace', 'Hopper')
-
-
-
 
 
 
@@ -75,7 +63,6 @@ CREATE TABLE [CW2].[Statistics] (
     CONSTRAINT [FK_Person_Stats] FOREIGN KEY ([Person_ID])
     REFERENCES [CW2].[Persons] ([Person_ID])
 );
-
 
 
 

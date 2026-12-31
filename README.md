@@ -1,6 +1,11 @@
 # COMP2001_70%_Submission
 
-If the Docker image that will be created for this code does not work, then please enter te following into your terminal / anaconda powershell terminal:
+Please make sure the following is installed on your device before running the docker image:
+
+1. Microsoft ODBC Driver 18 for SQL Server (x64)
+
+
+If the Docker image that will be created for this code does not work, then please enter the following into an anaconda powershell terminal:
 
 1. conda create --name comp2001_submission python==3.10
 2. conda activate comp2001_submission
@@ -9,6 +14,8 @@ If the Docker image that will be created for this code does not work, then pleas
 5. cd COMP2001_70%_Submission
 6. pip install -r requirements.txt
 7. python app.py
+
+If you dont have Anaconda installed, please do so first
 
 After you have done this the first time, only the following steps are required to run the Flask API:
 
