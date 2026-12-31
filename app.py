@@ -37,9 +37,11 @@ def home():
 @app.route("/login", methods=["POST"])
 def login():
     username = request.form["username"]
+    email = request.form["email"]
     password = request.form["password"]
     user = Person.query.filter_by(Username=username).first()
-    if user and user.check_password(password):
+    user_email = Person.query.filter_by(Email=email).first()
+    if user and user_email and user.check_password(password):
         session['username'] = username
         return redirect(url_for('dashboard'))
     else:
@@ -48,7 +50,23 @@ def login():
 
 
 # Register Route
-
+@app.route("/register", methods=["POST"])
+def register():
+    username = request.form["username"]
+    email = request.form["email"]
+    password = request.form["password"]
+    user = Person.query.filter_by(Username=username).first()
+    user_email = Person.query.filter_by(Email=email).first()
+    if user or user_email:
+        return render_template("index.html", error="User already in Database!")
+    else: 
+        new_user = Person(Username=username)
+        new_user = Person(Email=email)
+        new_user.set_password(password)
+        db.session.add(new_user)
+        db.session.commit()
+        session['username'] = username
+        return redirect(url_for('dashboard'))
 
 # Dashboard Route
 
