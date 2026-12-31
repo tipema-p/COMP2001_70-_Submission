@@ -85,9 +85,15 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
         load_instance = True
         sqla_session = db.session
         include_relationships = True
-        
-    Trails = fields.Nested(TrailSchema, many=True)
-    Statistics = fields.Nested(StatSchema, many=True)
+
+
+    Person_ID = ma.auto_field()
+    Username = ma.auto_field()
+    Email = ma.auto_field()
+    Password = ma.auto_field()
+    Date_added = ma.auto_field()
+    Trails = ma.Nested(TrailSchema, many=True)
+    Statistics = ma.Nested(StatSchema, many=True)
 
 
 

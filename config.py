@@ -21,6 +21,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
     "Encrypt=yes;"
 )
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.json.sort_keys = False
 
 db = SQLAlchemy(app)
 ma = Marshmallow(app)
