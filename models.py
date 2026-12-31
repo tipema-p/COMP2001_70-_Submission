@@ -3,6 +3,8 @@
 
 from datetime import datetime
 from marshmallow_sqlalchemy import fields
+from werkzeug.security import generate_password_hash, check_password_hash
+
 
 from config import db, ma
 
@@ -87,6 +89,11 @@ class Person(db.Model):
             single_parent=True,
             order_by="desc(Stat.Date_added)"
     )
+    def set_password(self, password):  #Hashes password
+        self.password_hash = generate_password_hash(password)
+
+    def check_password(self, password): #Checks that password entered is correct
+        return check_password_hash(self.Password, password)
  
 
 

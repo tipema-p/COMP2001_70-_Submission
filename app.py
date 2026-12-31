@@ -1,8 +1,7 @@
 
 # app.py
 
-from flask import render_template, request, redirect, session
-from werkzeug.security import generate_password_hash, check_password_hash
+from flask import render_template, request, redirect, session, url_for
 
 import config
 from models import Person
@@ -14,14 +13,6 @@ app.add_api(config.basedir / "swagger.yml")
 Username = Person.Username
 Email = Person.Email
 Password = Person.Password
-
-
-def set_password(self, password):  #Hashes password
-    self.password_hash = generate_password_hash(password)
-
-def check_password(self, password): #Checks that password entered is correct
-    return check_password_hash(self.password_hash, password)
-    
 
 
 
@@ -68,6 +59,12 @@ def register():
         return redirect(url_for('dashboard'))
 
 # Dashboard Route
+@app.route("/dashboard")
+def dashboard():
+    if "username" in session:
+        return render_template("dashboard.html", username=session['username'])
+    return redirect(url_for('home'))
+
 
 
 # Logout Route
