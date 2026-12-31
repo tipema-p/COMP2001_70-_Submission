@@ -47,6 +47,8 @@ def update(Username, person):
     if existing_person:
         update_person = person_schema.load(person, session=db.session)
         existing_person.Username = update_person.Username
+        existing_person.Email = update_person.Email
+        existing_person.Password = update_person.Password
         db.session.merge(existing_person)
         db.session.commit()
         return person_schema.dump(existing_person), 201

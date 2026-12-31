@@ -18,6 +18,10 @@ components:
       properties:
         Username:
           type: "string"
+        Email:
+          type: "string"
+        Password:
+          type: "string"
     Trails:
       type: "object"
       required:
