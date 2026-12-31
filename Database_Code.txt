@@ -14,21 +14,10 @@ CREATE TABLE [CW2].[Persons] (
     [Username] VARCHAR (100),
     [Email] VARCHAR (100),
     [Password] VARCHAR (255),
+    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
     CONSTRAINT [PK_person] PRIMARY KEY CLUSTERED ([Person_ID] ASC)
 );
 
-
-
-“Person_Info” Table
-
-CREATE TABLE [CW2].[Person_Info] (
-    [Person_ID] INT NOT NULL,
-    [First_name] VARCHAR (25),
-    [Last_name] VARCHAR (25),
-    [Date_added] DATETIME NOT NULL DEFAULT(GETDATE()),
-    CONSTRAINT [FK_Person_Info] FOREIGN KEY ([Person_ID])
-    REFERENCES [CW2].[Persons] ([Person_ID])
-);
 
 
 
@@ -37,12 +26,9 @@ Test data for tables:
 INSERT INTO  [CW2].[Persons] ([Username], [Email], [Password]) 
 VALUES ('Grace Hopper', 'grace@plymouth.ac.uk', 'ISAD123!')
 
-INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
-VALUES ('1', 'Grace', 'Hopper')
 
 
-
-“Saved_Trails”, “Statistics” and “Saved_Trails” Table
+“Saved_Trails” Table
 
 CREATE TABLE [CW2].[Saved_Trails] (
     [Saved_Trail_ID] INT IDENTITY (1, 1) NOT NULL,
@@ -54,6 +40,8 @@ CREATE TABLE [CW2].[Saved_Trails] (
     REFERENCES [CW2].[Persons] ([Person_ID])
 );
 
+
+“Statistics” Table
 
 CREATE TABLE [CW2].[Statistics] (
     [Statistic_ID] INT IDENTITY (1, 1) NOT NULL,
@@ -71,23 +59,10 @@ VALUES ('1', 'Mountain Trail #43', 'Rocky path near the quarry needs good shoes.
 
 INSERT INTO  [CW2].[Statistics] ([Person_ID], [Stats]) 
 VALUES ('1', 'This user recently completed Mountain Trail #20')
-
-
-
 If code works, add the other data:
 
 INSERT INTO  [CW2].[Persons] ([Username], [Email], [Password]) 
 VALUES ('Tim Berners-Lee', 'tim@plymouth.ac.uk', 'COMP2001!'), ('Ada Lovelace ', 'ada@plymouth.ac.uk', 'insecurePassword')
-
-
-
-INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
-VALUES ('2', 'Tim', 'Berners-Lee')
-
-
-
-INSERT INTO  [CW2].[Person_Info] ([Person_ID], [First_name], [Last_name]) 
-VALUES ('1', 'Ada', 'Lovelace')
 
 
 
@@ -101,11 +76,6 @@ VALUES ('2', 'This user has completed 50 trails!'), ('3', 'This user recently co
 
 
 
-
-
-ALTER TABLE CW2.Person_Info ADD CONSTRAINT PK_Person_Info PRIMARY KEY (Person_ID);
-
-Had to alter the table “Person_Info” as it required a primary key for it to work with the code
 
 
 

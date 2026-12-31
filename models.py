@@ -51,7 +51,6 @@ class StatSchema(ma.SQLAlchemyAutoSchema):
 
 
 
-
 class Person(db.Model):
     __tablename__ = "Persons"
     __table_args__ = {"schema": "CW2"}
@@ -59,6 +58,10 @@ class Person(db.Model):
     Username = db.Column(db.String(100), unique=True)
     Email = db.Column(db.String(100))
     Password = db.Column(db.String(255))
+    Date_added = db.Column(
+        db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
+        onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
+    )
     Trails = db.relationship(
         Trail,
         backref="Persons",
@@ -86,32 +89,6 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
     Trails = fields.Nested(TrailSchema, many=True)
     Statistics = fields.Nested(StatSchema, many=True)
 
-
-
-class PersonInfo(db.Model):
-    __tablename__ = "Person_Info"
-    __table_args__ = {"schema": "CW2"}
-    Person_ID = db.Column(db.Integer, db.ForeignKey("CW2.Persons.Person_ID"), primary_key=True )
-    First_name = db.Column(db.String(25))
-    Last_name = db.Column(db.String(25))
-    Date_added = db.Column(
-        db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
-        onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
-    )
-
-
-class PersonInfoSchema(ma.SQLAlchemyAutoSchema):
-    class Meta:
-        model = PersonInfo
-        load_instance = True
-        sqla_session = db.session
-        include_relationships = True
-
-
-
-
-    
-    
 
 
 
