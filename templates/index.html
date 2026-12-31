@@ -6,15 +6,36 @@
 
 <div class="container">
     <h1>Welcome</h1>
-    <form id="sign_in" action="{{url_for('login')}}" method="post">
+    <form id="auth-form" action="{{url_for('login')}}" method="post">
         
         <input type="text" name="username" placeholder="Username" class="input-field">
         <input type="text" name="email" placeholder="Email" class="input-field">
         <input type="text" name="password" placeholder="Password" class="input-field">
         
-        <input type="submit" value="Login" class="btn btn-login">
-        <input type="button" value="Register" class="btn btn-login">
+        <input type="submit" value="Login" class="btn btn-login" onclick="setActionForm('login')">
+        <input type="submit" value="Register" class="btn btn-login" onclick="setActionForm('register')">
     </form>
 </div>
+
+
+<script>
+    function setActionForm(action) {
+        let form = document.getElementById('auth-form');
+        if (action === 'login'){
+            form.action = "{{url_for('login')}}";
+            form.method = 'post';
+            form.submit();
+        } else if (action === 'register') { 
+            form.action = "{{url_for('register')}}";
+            form.method = 'post';
+            form.submit();
+        }
+    }
+
+
+</script>
+
+
+
 
 {% endblock %}
