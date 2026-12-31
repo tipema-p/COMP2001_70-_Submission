@@ -110,5 +110,6 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
 
 
 trail_schema = TrailSchema()
+stat_schema = StatSchema()
 person_schema = PersonSchema()
 people_schema = PersonSchema(many=True)
