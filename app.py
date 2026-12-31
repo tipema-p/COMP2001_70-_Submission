@@ -2,7 +2,7 @@
 # app.py
 
 from flask import render_template
-# Remove: import connexion
+
 import config
 from models import Person
 
