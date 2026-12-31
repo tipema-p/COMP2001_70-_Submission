@@ -54,6 +54,7 @@ def login():
 
 
     if admin_authentication(email, password):
+        session.clear()
         session['username'] = username
         session['role'] = "admin"
         return redirect(url_for('admin_dashboard'))
@@ -61,6 +62,7 @@ def login():
     
     
     if user and user_email and user.check_password(password):
+        session.clear()
         session['username'] = username
         session['role'] = "user"
         return redirect(url_for('dashboard'))
