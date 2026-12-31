@@ -3,6 +3,9 @@
 Please make sure the following is installed on your device before running the docker image:
 
 1. Microsoft ODBC Driver 18 for SQL Server (x64)
+2. Visual Studio code extensions:
+    - Django: https://marketplace.visualstudio.com/items?itemName=batisteo.vscode-django
+    - SQL Server (mssql): https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql
 
 
 If the Docker image that will be created for this code does not work, then please enter the following into an anaconda powershell terminal:
