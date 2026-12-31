@@ -28,6 +28,12 @@ class TrailSchema(ma.SQLAlchemyAutoSchema):
         sql_session = db.session
         include_fk = True
 
+    Saved_Trail_ID = ma.auto_field()
+    Person_ID = ma.auto_field()
+    Trail = ma.auto_field()
+    Content = ma.auto_field()
+    Date_added = ma.auto_field()
+
 
 class Stat(db.Model):
     __tablename__ = "Statistics"
@@ -47,6 +53,11 @@ class StatSchema(ma.SQLAlchemyAutoSchema):
         load_instance = True
         sql_session = db.session
         include_fk = True
+
+    Statistic_ID = ma.auto_field()
+    Person_ID = ma.auto_field()
+    Stats = ma.auto_field()
+    Date_added = ma.auto_field()
 
 
 
