@@ -26,3 +26,4 @@ After you have done this the first time, only the following steps are required t
 3. python app.py
 
 
+reference video used for login / register: https://youtu.be/Fr2MxT9M0V4?si=3xfTAHsO567DXoed
