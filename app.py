@@ -3,6 +3,8 @@
 
 from flask import render_template, request, redirect, session, url_for
 
+
+import requests
 import config
 from config import db
 from models import Person
@@ -11,6 +13,19 @@ from models import Person
 app = config.connex_app
 app.add_api(config.basedir / "swagger.yml")
 
+
+auth_url = 'https://web.socem.plymouth.ac.uk/COMP2001/auth/api/users'
+
+
+def admin_authentication(email, password):
+    try:
+        response = requests.post(
+            auth_url, 
+            json={"email": email, "password": password}
+            )
+    except requests.RequestException:
+        return False
+    return response.status_code == 200
 
 
 
@@ -29,10 +44,21 @@ def login():
     username = request.form["username"]
     email = request.form["email"]
     password = request.form["password"]
+
     user = Person.query.filter_by(Username=username).first()
     user_email = Person.query.filter_by(Email=email).first()
+
+
+    if admin_authentication(email, password):
+        session['username'] = username
+        session['role'] = "admin"
+        return redirect(url_for('admin'))
+
+    
+    
     if user and user_email and user.check_password(password):
         session['username'] = username
+        session['role'] = "user"
         return redirect(url_for('dashboard'))
     else:
         return render_template("index.html")
@@ -67,6 +93,14 @@ def dashboard():
         return render_template("dashboard.html", username=session['username'])
     return redirect(url_for('home'))
 
+
+
+# Admin Dashboard Route
+@app.route("/admin")
+def admin():
+    if "username" in session:
+        return render_template("admin.html", username=session['username'])
+    return redirect(url_for('home'))
 
 
 # Logout Route
