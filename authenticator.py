@@ -1,3 +1,8 @@
+#authenticator.py
+
+#Kept this file here to manually check what result comes from a authentication check
+
+
 import requests
 
 
