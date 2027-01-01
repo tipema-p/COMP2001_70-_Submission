@@ -3,8 +3,8 @@
 {% block body %}
 
 <div class="container">
-    <h1>Welcome, {{username}}!</h1>
-    <p>Welcome to your Dashboard</p>
+    <h1>Welcome, {{person.Username}}!</h1>
+    <p>Your email is {{person.Email}}!</p>
     <a href="{{url_for('logout')}}" class="btn btn-logout">Logout</a>
 
 
