@@ -148,9 +148,16 @@ def trail_add(): #first, connect to lines in html
     return redirect(url_for("dashboard"))
 
 # Delete data from Trails route
-#@app.route("/dashboard/trail/delete")
-#def trail_delete():
+@app.route("/dashboard/trail/delete/<int:trail_id>", methods=["POST"])
+def trail_delete(trail_id):
 
+    person = current_person()
+
+    trail = Trail.query.filter_by(Saved_Trail_ID=trail_id, Person_ID=person.Person_ID).first()
+    if trail:
+        db.session.delete(trail)
+        db.session.commit()
+    return redirect(url_for("dashboard"))
 
 
 if __name__ == "__main__":
