@@ -187,25 +187,7 @@ def delete_user():
     return redirect(url_for("home"))
 
 
-#Update password Route
-@app.route("/update_password", methods=["GET", "POST"])
-def update_password():
 
-    person = current_person()
-
-    if request.method == "POST":
-        current = request.form["current_password"]
-        new = request.form["new_password"]
-        confirm = request.form["confirm_password"]
-
-    if person.Password and not person.check_password(current):
-        error = "Your current password is incorrect"
-    else:
-        person.set_password(new)
-        db.session.commit()
-        return redirect(url_for("dashboard"))
-    
-    return render_template("dashboard.html", error=error)
 
 
 # Admin Dashboard Route
@@ -217,8 +199,35 @@ def admin_dashboard():
     people = Person.query.order_by(Person.Person_ID).all()
     
     return render_template("admin.html", username=session['username'],  people=people)
-  
-  
+
+
+#Update password Route
+@app.route("/admin/update_password", methods=["POST"])
+def admin_update_password():
+    if session.get("role") != "admin":
+        return redirect(url_for("home"))
+    
+    message = None
+
+
+    person_id = int(request.form["person_id"])
+    person = db.session.get(Person, person_id)
+   
+    new_pass = request.form["new_password"]
+    confirm_pass = request.form["confirm_password"]
+
+    if new_pass != confirm_pass:
+        message = f"Your current password is incorrect"
+    elif person is None:
+        message = f"No user found with ID {person_id}."
+    else:
+        person.set_password(new_pass)
+        db.session.commit()
+        message = f"Password Updated"
+
+        
+    
+    return render_template("admin.html", message=message)
 
 
 # Delete User from Admin view
