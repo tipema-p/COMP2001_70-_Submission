@@ -5,13 +5,16 @@
 <div class="container">
     <h1>Welcome Admin {{person.Username}}!</h1>
     <p>Email: {{person.Email}}</p>
-    <p>Member since: {{person.Date_added.strftime('%d %b %Y')}}</p>
+    <p>Member since: {{person.Date_added.strftime('%d %b %Y') }}</p>
     
     <h2>Saved Trails</h2>
     <ul>
         {% for trail in person.Trails %}
         <li>
             {{ trail.Trail }}
+            {{ trail.Content }}
+            {{ trail.Date_added.strftime('%d %b %Y') }}
+
         </li>
         {% endfor %}
     
