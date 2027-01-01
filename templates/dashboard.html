@@ -8,6 +8,22 @@
     <p>Member since: {{person.Date_added.strftime('%d %b %Y')}}</p>
     
     
+    <h2>Your Saved Trails</h2>
+    
+    <table border="1">
+        <tr>
+            <th>Trail</th>
+            <th>Notes</th>
+            <th>Saved</th>
+        </tr>
+        {% for trail in person.Trails %}
+        <tr>
+            <td>{{ trail.Trail }}</td>
+            <td>{{ trail.Content }}</td>
+            <td>{{ trail.Date_added.strftime('%d %b %Y') }}</td>
+        </tr>
+        {% endfor %}
+    </table>
     
     
 

@@ -7,16 +7,22 @@
     <p>Email: {{person.Email}}</p>
     <p>Member since: {{person.Date_added.strftime('%d %b %Y') }}</p>
     
-    <h2>Saved Trails</h2>
-    <ul>
+    <h2>Your Saved Trails</h2>
+    
+    <table border="1">
+        <tr>
+            <th>Trail</th>
+            <th>Notes</th>
+            <th>Saved</th>
+        </tr>
         {% for trail in person.Trails %}
-        <li>
-            {{ trail.Trail }}
-            {{ trail.Content }}
-            {{ trail.Date_added.strftime('%d %b %Y') }}
-
-        </li>
+        <tr>
+            <td>{{ trail.Trail }}</td>
+            <td>{{ trail.Content }}</td>
+            <td>{{ trail.Date_added.strftime('%d %b %Y') }}</td>
+        </tr>
         {% endfor %}
+    </table>
     
     
 
