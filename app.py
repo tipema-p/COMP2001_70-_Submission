@@ -195,11 +195,10 @@ def admin_dashboard():
     if session.get("role") != "admin":
         return redirect(url_for("home"))
 
-    people = Person.query.filter_by(Person.Username).all()
+    people = Person.query.order_by(Person.Username).all()
     
     return render_template("admin.html", username=session['username'],  people=people)
-
-
+  
   
 
 

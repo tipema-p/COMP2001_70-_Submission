@@ -3,21 +3,32 @@
 {% block body %}
 
 <div class="container">
-    <h1>Welcome Admin {{person.Username}}!</h1>
-    <p>Email: {{person.Email}}</p>
-    <p>Member since: {{person.Date_added.strftime('%d %b %Y') }}</p>
-    
+    <h1>Welcome Admin {{ username }}!</h1>
+   
  
     <h1>All Users</h1>
     <table border="1">
         <tr>
+            <th>Person_ID</th>
             <th>Username</th>
             <th>Email</th>
-            <th>Person_ID</th>
         </tr>
+         
+        {% for person in people %}
+         <tr>
+            <td>{{ person.Person_ID }}</td>
+            <td>{{ person.Username }}</td>
+            <td>{{ person.Email }}</td>
+            
+
+         </tr>
+        {% endfor %}
+
     </table>
 
 
+
+    <h3><a href="{{url_for('logout')}}" class="btn btn-logout" style="display: inline-block; margin-top: 30px;">Logout</a></h3>
 
 
 
