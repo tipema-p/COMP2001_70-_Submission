@@ -11,12 +11,14 @@
     
     <table border="1">
         <tr>
+            <th>ID</th>
             <th>Trail</th>
             <th>Notes</th>
             <th>Saved</th>
         </tr>
         {% for trail in person.Trails %}
         <tr>
+            <td>{{ trail.Saved_Trail_ID }}</td>
             <td>{{ trail.Trail }}</td>
             <td>{{ trail.Content }}</td>
             <td>{{ trail.Date_added.strftime('%d %b %Y') }}</td>
@@ -28,11 +30,13 @@
 
     <table border="1">
         <tr>
+            <th>ID</th>
             <th>Stats</th>
             <th>Saved</th>
         </tr>
         {% for stat in person.Statistics %}
         <tr>
+            <td>{{ stat.Statistic_ID }}</td>
             <td>{{ stat.Stats }}</td>
             <td>{{ stat.Date_added.strftime('%d %b %Y') }}</td>
         </tr>

@@ -8,7 +8,7 @@ from flask import render_template, request, redirect, session, url_for
 import requests
 import config
 from config import db
-from models import Person
+from models import Person, Trail, Stat
 
 
 app = config.connex_app
@@ -123,7 +123,33 @@ def logout():
     session.pop('username', None)
     session.clear()
     return redirect(url_for('home'))
+
+
+
+def current_person():
+    if session.get("role") != "user":
+        return None
+    return Person.query.filter_by(Username=session["username"]).first()
+#Easier to call function and create "person" value quickly
+
+
+# Add data to Trails route
+@app.route("/dashboard/trail/add", methods=["POST"])
+def trail_add(): #first, connect to lines in html
+
+    person = current_person()
+
+    trail_name = request.form["trail"].strip() #makes it required
+    content = request.form.get("content", "").strip() #makes it so that if field is empty, reutrns "" (doesnt need to be filled out, notes are what the user chooses to write)
     
+    if trail_name:
+        db.session.add(Trail(Person_ID=person.Person_ID, Trail=trail_name, Content=content))
+        db.session.commit()
+    return redirect(url_for("dashboard"))
+
+# Delete data from Trails route
+#@app.route("/dashboard/trail/delete")
+#def trail_delete():
 
 
 

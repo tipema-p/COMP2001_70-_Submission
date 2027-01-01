@@ -80,14 +80,14 @@ class Person(db.Model):
         backref="Persons",
         cascade="all, delete, delete-orphan",
         single_parent=True,
-        order_by="desc(Trail.Date_added)"
+        order_by="asc(Trail.Saved_Trail_ID)"
     )
     Statistics = db.relationship(
             Stat,
             backref="Persons",
             cascade="all, delete, delete-orphan",
             single_parent=True,
-            order_by="desc(Stat.Date_added)"
+            order_by="asc(Stat.Statistic_ID)"
     )
     def set_password(self, password):  #Hashes password
         self.Password = generate_password_hash(password)
