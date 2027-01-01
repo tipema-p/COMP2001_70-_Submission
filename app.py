@@ -282,7 +282,7 @@ def admin_update_email():
 
 
 # Delete User from Admin view
-@app.route("/dashboard/stat/delete/<int:person_id>", methods=["POST"])
+@app.route("/admin/delete/<int:person_id>", methods=["POST"])
 def admin_delete_user(person_id):
 
     person = db.session.get(Person, person_id)
@@ -290,7 +290,7 @@ def admin_delete_user(person_id):
     if person:
         db.session.delete(person)
         db.session.commit()
-    return redirect(url_for("dashboard"))
+    return redirect(url_for('admin_dashboard'))
 
 
 
