@@ -187,5 +187,18 @@ def stat_delete(stat_id):
     return redirect(url_for("dashboard"))
 
 
+#Delete account route
+@app.route("/dashboard/account/delete", methods=["POST"])
+def delete_user():
+
+    person = current_person()
+
+    db.session.delete(person)
+    db.session.commit()
+    session.clear()
+    return redirect(url_for("home"))
+
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)
