@@ -96,9 +96,10 @@ def register():
 # Dashboard Route
 @app.route("/dashboard")
 def dashboard():
-    if "username" in session:
-        return render_template("dashboard.html", username=session['username'])
-    return redirect(url_for('home'))
+     if session.get("role") != "user":
+        return redirect(url_for("home"))
+     return render_template("dashboard.html", username=session['username'])
+      
 
 
 
