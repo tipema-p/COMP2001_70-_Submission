@@ -111,7 +111,9 @@ def dashboard():
 def admin_dashboard():
     if session.get("role") != "admin":
         return redirect(url_for("home"))
-    return render_template("admin.html", username=session['username'])
+
+    person = Person.query.filter_by(Username=session['username']).first()
+    return render_template("admin.html", username=session['username'],  person=person)
   
 
 
