@@ -27,3 +27,5 @@ After you have done this the first time, only the following steps are required t
 
 
 reference video used for login / register: https://youtu.be/Fr2MxT9M0V4?si=3xfTAHsO567DXoed
+
+reference for FLASK CRUD operations :https://dev.to/ritza/build-a-crud-application-with-flask-and-sqlalchemy-2cgh

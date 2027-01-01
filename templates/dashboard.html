@@ -21,9 +21,20 @@
             <td>{{ trail.Trail }}</td>
             <td>{{ trail.Content }}</td>
             <td>{{ trail.Date_added.strftime('%d %b %Y') }}</td>
+            <td><form method="POST" action="{{url_for('trail_delete')}}"> 
+                <button type="submit">Delete</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </table>
+
+    <h3>Add a Trail</h3>
+    <form method="POST" action="{{url_for('trail_add')}}"> 
+        <input type="text" name="trail" placeholder="Trail Name" required>
+        <input type="text" name="content" placeholder="Notes">
+        <button type="submit">Add</button>
+    </form>
     
 
     <h2>Your Statistics</h2>
