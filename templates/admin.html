@@ -36,9 +36,9 @@
 
 <h2>Change A User's Password By ID</h2>
 
-    {% if message %}
+    {% if message_password %}
 
-    <p>{{ message }}</p>
+    <p>{{ message_password }}</p>
     
     {% endif %}
 
@@ -48,6 +48,41 @@
         <input type="password" name="new_password" placeholder="New Password" required>
         <input type="password" name="confirm_password" placeholder="Confirm Password" required>
         <button type="submit">Update Password</button>
+    </form>
+
+
+
+    <h2>Change A User's Username By ID</h2>
+
+    {% if message_username %}
+
+    <p>{{ message_username }}</p>
+    
+    {% endif %}
+
+
+     <form method="POST" action="{{ url_for('admin_update_username') }}">
+        <input type="number" name="person_id" placeholder="Person_ID" required>
+        <input type="text" name="new_username" placeholder="New Username" required>
+        <button type="submit">Update Username</button>
+    </form>
+
+
+
+
+    <h2>Change A User's Email By ID</h2>
+
+    {% if message_email %}
+
+    <p>{{ message_email }}</p>
+    
+    {% endif %}
+
+
+     <form method="POST" action="{{ url_for('admin_update_email') }}">
+        <input type="number" name="person_id" placeholder="Person_ID" required>
+        <input type="text" name="new_email" placeholder="New Email" required>
+        <button type="submit">Update Email</button>
     </form>
 
 

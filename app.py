@@ -201,14 +201,13 @@ def admin_dashboard():
     return render_template("admin.html", username=session['username'],  people=people)
 
 
-#Update password Route
+#Update Password Route
 @app.route("/admin/update_password", methods=["POST"])
 def admin_update_password():
     if session.get("role") != "admin":
         return redirect(url_for("home"))
     
-    message = None
-
+    message_password = None
 
     person_id = int(request.form["person_id"])
     person = db.session.get(Person, person_id)
@@ -217,17 +216,69 @@ def admin_update_password():
     confirm_pass = request.form["confirm_password"]
 
     if new_pass != confirm_pass:
-        message = f"Please confirm your password in both boxes."
+        message_password = f"Please confirm your password in both boxes."
     elif person is None:
-        message = f"No user found with ID {person_id}."
+        message_password = f"No user found with ID {person_id}."
     else:
         person.set_password(new_pass)
         db.session.commit()
-        message = f"Password Updated."
+        message_password = f"Password Updated."
+
+    
+    people = Person.query.order_by(Person.Person_ID).all()
+    return render_template("admin.html", people=people, message_password=message_password)
+
+
+
+#Update Username Route
+@app.route("/admin/update_username", methods=["POST"])
+def admin_update_username():
+    if session.get("role") != "admin":
+        return redirect(url_for("home"))
+    
+    message_username = None
+
+    person_id = int(request.form["person_id"])
+    person = db.session.get(Person, person_id)
+   
+    new_username = request.form["new_username"]
+    
+    if person is None:
+        message_username = f"No user found with ID {person_id}."
+    else:
+        person.Username = new_username
+        db.session.commit()
+        message_username = f"Username Updated."
 
         
     people = Person.query.order_by(Person.Person_ID).all()
-    return render_template("admin.html", people=people, message=message)
+    return render_template("admin.html", people=people, message_username=message_username)
+
+
+
+#Update Email Route
+@app.route("/admin/update_email", methods=["POST"])
+def admin_update_email():
+    if session.get("role") != "admin":
+        return redirect(url_for("home"))
+    
+    message_email = None
+
+    person_id = int(request.form["person_id"])
+    person = db.session.get(Person, person_id)
+   
+    new_email = request.form["new_email"]
+        
+    if person is None:
+        message_email = f"No user found with ID {person_id}."
+    else:
+        person.Email = new_email
+        db.session.commit()
+        message_email = f"Email Updated."
+
+        
+    people = Person.query.order_by(Person.Person_ID).all()
+    return render_template("admin.html", people=people, message_email=message_email)
 
 
 # Delete User from Admin view
