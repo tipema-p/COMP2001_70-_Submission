@@ -217,17 +217,17 @@ def admin_update_password():
     confirm_pass = request.form["confirm_password"]
 
     if new_pass != confirm_pass:
-        message = f"Your current password is incorrect"
+        message = f"Please confirm your password in both boxes."
     elif person is None:
         message = f"No user found with ID {person_id}."
     else:
         person.set_password(new_pass)
         db.session.commit()
-        message = f"Password Updated"
+        message = f"Password Updated."
 
         
-    
-    return render_template("admin.html", message=message)
+    people = Person.query.order_by(Person.Person_ID).all()
+    return render_template("admin.html", people=people, message=message)
 
 
 # Delete User from Admin view
