@@ -7,42 +7,21 @@
     <p>Email: {{person.Email}}</p>
     <p>Member since: {{person.Date_added.strftime('%d %b %Y') }}</p>
     
-    <h2>Your Saved Trails</h2>
-    
+ 
+    <h1>All Users</h1>
     <table border="1">
         <tr>
-            <th>Trail</th>
-            <th>Notes</th>
-            <th>Saved</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Person_ID</th>
         </tr>
-        {% for trail in person.Trails %}
-        <tr>
-            <td>{{ trail.Trail }}</td>
-            <td>{{ trail.Content }}</td>
-            <td>{{ trail.Date_added.strftime('%d %b %Y') }}</td>
-        </tr>
-        {% endfor %}
-    </table>
-    
-    <h2>Your Statistics</h2>
-
-    <table border="1">
-        <tr>
-            <th>Stats</th>
-            <th>Saved</th>
-        </tr>
-        {% for stat in person.Statistics %}
-        <tr>
-            <td>{{ stat.Stats }}</td>
-            <td>{{ stat.Date_added.strftime('%d %b %Y') }}</td>
-        </tr>
-        {% endfor %}
     </table>
 
 
 
-    
-    <a href="{{url_for('logout')}}" class="btn btn-logout">Logout</a>
+
+
+
 </div>
 
    

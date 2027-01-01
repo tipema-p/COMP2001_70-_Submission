@@ -105,18 +105,6 @@ def dashboard():
       
 
 
-
-# Admin Dashboard Route
-@app.route("/admin")
-def admin_dashboard():
-    if session.get("role") != "admin":
-        return redirect(url_for("home"))
-
-    person = Person.query.filter_by(Username=session['username']).first()
-    return render_template("admin.html", username=session['username'],  person=person)
-  
-
-
 # Logout Route
 @app.route("/logout")
 def logout():
@@ -198,6 +186,21 @@ def delete_user():
     session.clear()
     return redirect(url_for("home"))
 
+
+
+
+# Admin Dashboard Route
+@app.route("/admin")
+def admin_dashboard():
+    if session.get("role") != "admin":
+        return redirect(url_for("home"))
+
+    people = Person.query.filter_by(Person.Username).all()
+    
+    return render_template("admin.html", username=session['username'],  people=people)
+
+
+  
 
 
 if __name__ == "__main__":
