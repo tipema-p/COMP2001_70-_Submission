@@ -3,13 +3,24 @@
 {% block body %}
 
 <div class="container">
-    <h1>Welcome Admin {{username}}!</h1>
-    <p>Welcome to your Dashboard</p>
+    <h1>Welcome Admin {{person.Username}}!</h1>
+    <p>Email: {{person.Email}}</p>
+    <p>Member since: {{person.Date_added.strftime('%d %b %Y')}}</p>
+    
+    <h2>Saved Trails</h2>
+    <ul>
+        {% for trail in person.Trails %}
+        <li>
+            {{ trail.Trail }}
+        </li>
+        {% endfor %}
+    
+    
+
+
+
+    
     <a href="{{url_for('logout')}}" class="btn btn-logout">Logout</a>
-
-
-
-
 </div>
 
    
