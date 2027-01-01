@@ -37,6 +37,7 @@
     </form>
     
 
+
     <h2>Your Statistics</h2>
 
     <table border="1">
@@ -48,9 +49,19 @@
         <tr>
             <td>{{ stat.Stats }}</td>
             <td>{{ stat.Date_added.strftime('%d %b %Y') }}</td>
+            <td><form method="POST" action="{{url_for('stat_delete', stat_id=stat.Statistic_ID)}}"> 
+                <button type="submit">Delete</button>
+                </form>
         </tr>
         {% endfor %}
     </table>
+
+
+    <h3>Add a Stat</h3>
+    <form method="POST" action="{{url_for('stat_add')}}"> 
+        <input type="text" name="stat" placeholder="Statistic" required>
+        <button type="submit">Add</button>
+    </form>
     
 
 

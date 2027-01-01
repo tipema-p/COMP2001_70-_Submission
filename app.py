@@ -160,5 +160,32 @@ def trail_delete(trail_id):
     return redirect(url_for("dashboard"))
 
 
+
+# Add data to Stats route
+@app.route("/dashboard/stat/add", methods=["POST"])
+def stat_add(): #first, connect to lines in html
+
+    person = current_person()
+
+    stat_add = request.form["stat"].strip() #makes it required
+   
+    if stat_add:
+        db.session.add(Stat(Person_ID=person.Person_ID, Stats=stat_add))
+        db.session.commit()
+    return redirect(url_for("dashboard"))
+
+# Delete data from Stats route
+@app.route("/dashboard/stat/delete/<int:stat_id>", methods=["POST"])
+def stat_delete(stat_id):
+
+    person = current_person()
+
+    stats = Stat.query.filter_by(Statistic_ID=stat_id, Person_ID=person.Person_ID).first()
+    if stats:
+        db.session.delete(stats)
+        db.session.commit()
+    return redirect(url_for("dashboard"))
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)
