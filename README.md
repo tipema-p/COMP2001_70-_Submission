@@ -31,3 +31,4 @@ reference video used for login / register: https://youtu.be/Fr2MxT9M0V4?si=3xfTA
 reference for FLASK CRUD operations :
 - https://dev.to/ritza/build-a-crud-application-with-flask-and-sqlalchemy-2cgh
 - https://dev.to/manthanank/building-a-crud-application-with-flask-and-sqlalchemy-472n
+- https://compile-n-run.pages.dev/docs/framework/flask/flask-authentication/flask-password-hashing/ - update password 

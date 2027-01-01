@@ -187,6 +187,25 @@ def delete_user():
     return redirect(url_for("home"))
 
 
+#Update password Route
+@app.route("/update_password", methods=["GET", "POST"])
+def update_password():
+
+    person = current_person()
+
+    if request.method == "POST":
+        current = request.form["current_password"]
+        new = request.form["new_password"]
+        confirm = request.form["confirm_password"]
+
+    if person.Password and not person.check_password(current):
+        error = "Your current password is incorrect"
+    else:
+        person.set_password(new)
+        db.session.commit()
+        return redirect(url_for("dashboard"))
+    
+    return render_template("dashboard.html", error=error)
 
 
 # Admin Dashboard Route
@@ -200,6 +219,19 @@ def admin_dashboard():
     return render_template("admin.html", username=session['username'],  people=people)
   
   
+
+
+# Delete User from Admin view
+@app.route("/dashboard/stat/delete/<int:person_id>", methods=["POST"])
+def admin_delete_user(person_id):
+
+    person = db.session.get(Person, person_id)
+
+    if person:
+        db.session.delete(person)
+        db.session.commit()
+    return redirect(url_for("dashboard"))
+
 
 
 if __name__ == "__main__":

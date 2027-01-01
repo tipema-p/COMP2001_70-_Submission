@@ -19,6 +19,12 @@
             <td>{{ person.Person_ID }}</td>
             <td>{{ person.Username }}</td>
             <td>{{ person.Email }}</td>
+            <td>
+                <form method="POST" style="display:inline"
+                      action="{{ url_for('admin_delete_user', person_id=person.Person_ID) }}"
+                      onsubmit="return confirm('Delete this user and all their data?');">
+                    <button type="submit">Delete</button>
+            </td>
             
 
          </tr>
