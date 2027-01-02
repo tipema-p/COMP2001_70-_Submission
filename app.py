@@ -45,6 +45,8 @@ def home():
 # Login Route
 @app.route("/login", methods=["POST"])
 def login():
+    login_message = None
+
     username = request.form["username"]
     email = request.form["email"]
     password = request.form["password"]
@@ -67,7 +69,8 @@ def login():
         session['role'] = "user"
         return redirect(url_for('dashboard'))
     else:
-        return render_template("index.html")
+        login_message = f"Login Failed, Please try again or Register a new account."
+        return render_template("index.html", login_message=login_message)
 
 
 
