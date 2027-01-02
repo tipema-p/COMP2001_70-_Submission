@@ -16,7 +16,7 @@ app.add_api(config.basedir / "swagger.yml")
 
 
 auth_url = 'https://web.socem.plymouth.ac.uk/COMP2001/auth/api/users'
-
+# API used to check if User is in a seperate database, also used to check for Admin Users
 
 def admin_authentication(email, password):
     try:
@@ -24,20 +24,20 @@ def admin_authentication(email, password):
             auth_url, 
             json={"email": email, "password": password}
             )
-        if response.status_code != 200:
+        if response.status_code != 200:      
             return False
         data = response.json()
     except (requests.RequestException, ValueError):
         return False
     return data == ["Verified", "True"]
-
+#checks for specific '"Verified", "True"' value, as the authenticator always returns a value of 200, usually along the lines of '"Verified", "False"'
 
 
 # Home Route
 @app.route("/")
 def home():
-    if "username" in session:
-        return redirect(url_for('dashboard'))
+    if "username" in session: #if a user is logged in the session, then send them to the dashboard
+        return redirect(url_for('dashboard')) 
     return render_template("index.html")
 
 
@@ -55,15 +55,15 @@ def login():
     user_email = Person.query.filter_by(Email=email).first()
 
 
-    if admin_authentication(email, password):
+    if admin_authentication(email, password):  #calls Authernticator to check if a user is an Admin or regular user
         session.clear()
         session['username'] = username
-        session['role'] = "admin"
+        session['role'] = "admin"    
         return redirect(url_for('admin_dashboard'))
 
     
     
-    if user and user_email and user.check_password(password):
+    if user and user_email and user.check_password(password): #Logs the user in as a standaard user instead of an admin
         session.clear()
         session['username'] = username
         session['role'] = "user"
