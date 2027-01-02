@@ -1,4 +1,7 @@
-SQL Code used for COMP2001 70%
+Here is all the ocde I used for creating the SQL databses, Including all of the Test data that was inserted via INSERT commands
+
+
+
 
 Schema
 

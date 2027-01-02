@@ -30,11 +30,12 @@ class TrailSchema(ma.SQLAlchemyAutoSchema):
         sql_session = db.session
         include_fk = True
 
-    Saved_Trail_ID = ma.auto_field()
+    Saved_Trail_ID = ma.auto_field() 
     Person_ID = ma.auto_field()
     Trail = ma.auto_field()
     Content = ma.auto_field()
     Date_added = ma.auto_field()
+    #sets the columns into a designated order
 
 
 class Stat(db.Model):
@@ -60,6 +61,7 @@ class StatSchema(ma.SQLAlchemyAutoSchema):
     Person_ID = ma.auto_field()
     Stats = ma.auto_field()
     Date_added = ma.auto_field()
+    #sets the columns into a designated order
 
 
 
@@ -75,14 +77,14 @@ class Person(db.Model):
         db.DateTime, default=lambda: datetime.now(pytz.timezone('Europe/London')),
         onupdate=lambda: datetime.now(pytz.timezone('Europe/London'))
     )
-    Trails = db.relationship(
+    Trails = db.relationship(  #Link to other database table
         Trail,
         backref="Persons",
         cascade="all, delete, delete-orphan",
         single_parent=True,
         order_by="asc(Trail.Saved_Trail_ID)"
     )
-    Statistics = db.relationship(
+    Statistics = db.relationship( #Link to other database table
             Stat,
             backref="Persons",
             cascade="all, delete, delete-orphan",
@@ -112,6 +114,7 @@ class PersonSchema(ma.SQLAlchemyAutoSchema):
     Date_added = ma.auto_field()
     Trails = ma.Nested(TrailSchema, many=True)
     Statistics = ma.Nested(StatSchema, many=True)
+    #sets the columns into a designated order, and links the 2 other schemas with PersonSchema
 
 
 

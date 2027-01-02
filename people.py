@@ -11,12 +11,12 @@ from models import Person, people_schema, person_schema
 
 
 
-def read_all():
+def read_all(): #reads all users within the database table
     people = Person.query.all()
-    return people_schema.dump(people)
+    return people_schema.dump(people)  
 
 
-def read_one(Username):
+def read_one(Username): #reads all data of a specific user
     person = Person.query.filter(Person.Username == Username).one_or_none()
 
     if person is not None:
@@ -26,7 +26,7 @@ def read_one(Username):
 
 
 
-def create(person):
+def create(person): #creates a new user into the table with just a Username
     Username = person.get("Username")
     existing_person = Person.query.filter(Person.Username == Username).one_or_none()
 
@@ -41,7 +41,7 @@ def create(person):
 
 
 
-def update(Username, person):
+def update(Username, person): #lets user Update Username, Email and Password feilds within swagger
     existing_person = Person.query.filter(Person.Username == Username).one_or_none()
 
     if existing_person:
@@ -55,7 +55,8 @@ def update(Username, person):
     else:
         abort(404, f"User with Useranme {Username} not found")
 
-def delete(Username):
+
+def delete(Username): #Deletes a User by finding their Username
     existing_person = Person.query.filter(Person.Username == Username).one_or_none()
 
     if existing_person:

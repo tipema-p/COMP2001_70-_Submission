@@ -83,7 +83,7 @@ def register():
     password = request.form["password"]
     user = Person.query.filter_by(Username=username).first()
     user_email = Person.query.filter_by(Email=email).first()
-    if user or user_email:
+    if user or user_email:  #checks if user already exists in database
         return render_template("index.html", error="User already in Database!")
     else: 
         new_user = Person(Username=username, Email=email)
@@ -92,7 +92,7 @@ def register():
         db.session.commit()
         session['username'] = username
         session['role'] = "user"
-        return redirect(url_for('dashboard'))
+        return redirect(url_for('dashboard')) #adds user to database and immediatly logs them in
 
 
 
@@ -104,15 +104,15 @@ def dashboard():
 
      person = Person.query.filter_by(Username=session['username']).first()
      
-     return render_template("dashboard.html", username=session['username'], person=person)
+     return render_template("dashboard.html", username=session['username'], person=person) #makes sure that the user is in session
       
 
 
 # Logout Route
 @app.route("/logout")
 def logout():
-    session.pop('username', None)
-    session.clear()
+    session.pop('username', None)  #gets rid of the username in the session
+    session.clear() # clears the entire session to make sure that user roles do not carry over
     return redirect(url_for('home'))
 
 
@@ -138,6 +138,7 @@ def trail_add(): #first, connect to lines in html
         db.session.commit()
     return redirect(url_for("dashboard"))
 
+
 # Delete data from Trails route
 @app.route("/dashboard/trail/delete/<int:trail_id>", methods=["POST"])
 def trail_delete(trail_id):
@@ -145,7 +146,7 @@ def trail_delete(trail_id):
     person = current_person()
 
     trail = Trail.query.filter_by(Saved_Trail_ID=trail_id, Person_ID=person.Person_ID).first()
-    if trail:
+    if trail:  #deletes saved trail related to user
         db.session.delete(trail)
         db.session.commit()
     return redirect(url_for("dashboard"))
@@ -154,7 +155,7 @@ def trail_delete(trail_id):
 
 # Add data to Stats route
 @app.route("/dashboard/stat/add", methods=["POST"])
-def stat_add(): #first, connect to lines in html
+def stat_add(): 
 
     person = current_person()
 
@@ -164,6 +165,7 @@ def stat_add(): #first, connect to lines in html
         db.session.add(Stat(Person_ID=person.Person_ID, Stats=stat_add))
         db.session.commit()
     return redirect(url_for("dashboard"))
+
 
 # Delete data from Stats route
 @app.route("/dashboard/stat/delete/<int:stat_id>", methods=["POST"])
@@ -196,7 +198,7 @@ def delete_user():
 # Admin Dashboard Route
 @app.route("/admin")
 def admin_dashboard():
-    if session.get("role") != "admin":
+    if session.get("role") != "admin": #makes sure that user has an admin role, if not then they cannot access the admin features
         return redirect(url_for("home"))
 
     people = Person.query.order_by(Person.Person_ID).all()
@@ -218,7 +220,7 @@ def admin_update_password():
     new_pass = request.form["new_password"]
     confirm_pass = request.form["confirm_password"]
 
-    if new_pass != confirm_pass:
+    if new_pass != confirm_pass:  #checks if both passwords entered are the same 
         message_password = f"Please confirm your password in both boxes."
     elif person is None:
         message_password = f"No user found with ID {person_id}."

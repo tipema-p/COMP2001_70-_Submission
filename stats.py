@@ -7,7 +7,7 @@ from config import db
 from models import Stat, Person, stat_schema
 
 
-def read_one(stat_id):
+def read_one(stat_id): #Reads a User's stat by the stat_id
     stat = Stat.query.get(stat_id)
 
     if stat is not None:
@@ -17,7 +17,8 @@ def read_one(stat_id):
             404, f"Stat with ID {stat_id} not found"
         )
 
-def create(stat):
+
+def create(stat): #Creates a new stat for a specific user
     Person_ID = stat.get("Person_ID")
     person = Person.query.get(Person_ID)
 
@@ -33,7 +34,7 @@ def create(stat):
         )
 
 
-def update(stat_id, stat):
+def update(stat_id, stat): #update content within the stat
     existing_stat = Stat.query.get(stat_id)
 
     if existing_stat:
@@ -47,7 +48,7 @@ def update(stat_id, stat):
         
 
 
-def delete(stat_id):
+def delete(stat_id): #delete a user's stat
     existing_stat = Stat.query.get(stat_id)
 
     if existing_stat:

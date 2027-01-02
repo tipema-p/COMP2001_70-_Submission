@@ -7,7 +7,7 @@ from config import db
 from models import Trail, Person, trail_schema
 
 
-def read_one(trail_id):
+def read_one(trail_id): #Reads a User's stat by the trail_id
     trail = Trail.query.get(trail_id)
 
     if trail is not None:
@@ -17,7 +17,8 @@ def read_one(trail_id):
             404, f"Trail with ID {trail_id} not found"
         )
 
-def create(trail):
+
+def create(trail): #Creates a new saved trail for a specific user
     Person_ID = trail.get("Person_ID")
     person = Person.query.get(Person_ID)
 
@@ -33,8 +34,8 @@ def create(trail):
         )
 
 
-def update(trail_id, trail):
-    existing_trail = Trail.query.get(trail_id)
+def update(trail_id, trail): #update content within the saved trail
+    existing_trail = Trail.query.get(trail_id) 
 
     if existing_trail:
         update_trail = trail_schema.load(trail, session=db.session)
@@ -48,7 +49,7 @@ def update(trail_id, trail):
         
 
 
-def delete(trail_id):
+def delete(trail_id): #delete a user's saved trail
     existing_trail = Trail.query.get(trail_id)
 
     if existing_trail:
