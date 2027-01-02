@@ -30,11 +30,20 @@
 
          </tr>
         {% endfor %}
+        
 
     </table>
 
+    {% if delete_message %}
 
-<h2>Change A User's Password By ID</h2>
+    <p>{{ delete_message }}</p>
+    
+    {% endif %}
+
+
+
+
+    <h2>Change A User's Password By ID</h2>
 
     {% if message_password %}
 

@@ -284,13 +284,18 @@ def admin_update_email():
 # Delete User from Admin view
 @app.route("/admin/delete/<int:person_id>", methods=["POST"])
 def admin_delete_user(person_id):
-
+    delete_message = None
     person = db.session.get(Person, person_id)
 
     if person:
         db.session.delete(person)
         db.session.commit()
-    return redirect(url_for('admin_dashboard'))
+        delete_message = f"User Deleted"
+    
+
+    people = Person.query.order_by(Person.Person_ID).all()
+    return render_template("admin.html", people=people, delete_message=delete_message)
+    
 
 
 
